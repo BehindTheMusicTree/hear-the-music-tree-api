@@ -1,7 +1,7 @@
 import pytest
-from hear.z.ApiFields import ApiFields
 
 from hear.model.musicbrainz_resource.children.recording.Fields import Fields as MusicbrainzRecordingFields
+from hear.utils.musicbrainz.ApiFields import ApiFields
 from hear.utils.musicbrainz.utils import create_or_update_musicbrainz_recording_instance_from_dict
 
 
