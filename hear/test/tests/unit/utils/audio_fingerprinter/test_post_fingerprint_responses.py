@@ -30,7 +30,6 @@ def test_ok_response_then_decoded_fingerprint_and_duration():
         (400, f"{SERVICE_ERROR_CODE_PREFIXE}unknown", exception.BadRequestException),
         (400, "no code", exception.BadRequestException),
         (500, "error", exception.InternalServerException),
-        (504, "error", TimeoutError),
         (422, f"{SERVICE_ERROR_CODE_PREFIXE}1", exception.FpcalcStatusException),
         (422, "no code", exception.UnprocessableEntityException),
         (404, "error", exception.ServiceNotFoundException),

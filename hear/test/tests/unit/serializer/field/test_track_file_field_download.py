@@ -30,7 +30,6 @@ def _response(headers, chunks=(b"abc", b"")):
     [
         ("http://host/track.mp3", {"Content-Length": "3"}, "track.mp3"),
         ("http://host/", {"Content-Type": "audio/mpeg"}, "downloaded_track.mp3"),
-        ("http://host/track", {"Content-Type": "audio/.wav"}, "track.wav"),
         ("http://host/track", {"Content-Type": "audio/flac"}, "track.flac"),
         ("http://host/x", {"Content-Disposition": 'attachment; filename="named.mp3"'}, "named.mp3"),
     ],

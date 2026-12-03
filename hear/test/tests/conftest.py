@@ -172,7 +172,7 @@ critical_test_failed = False
 
 
 IGNORED_TEST_DIRS = [
-    "utils/",
+    "hear/test/utils/",
 ]
 
 

@@ -7,9 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Tests
+### CI
 
-- Add unit tests for the Spotify client and managers, file path resolution, audio fingerprinter responses, track file downloads and environment helpers, to raise branch coverage to the organization standard (70 %).
+- Collect the tests under `hear/test/tests/unit/utils/`, which pytest was silently ignoring, and cover the Spotify client and managers, file path resolution, audio fingerprinter responses, track file downloads and environment helpers, to raise branch coverage to the organization standard (70 %).
 
 ### Changed
 

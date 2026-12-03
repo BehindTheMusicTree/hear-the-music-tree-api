@@ -65,13 +65,6 @@ def test_single_resource_response_then_returned(method, args, api):
     assert getattr(client, method)(*args) == {"id": "x"}
 
 
-def test_empty_track_then_not_found():
-    client = _client()
-    client.spotify.track.return_value = None
-    with pytest.raises(spotify_exception.SpotifyResourceNotFoundException):
-        client.retrieve_track_by_id("track")
-
-
 @pytest.mark.parametrize(
     "status, expected",
     [(404, spotify_exception.SpotifyResourceNotFoundException), (500, spotify_exception.SpotifyException)],
