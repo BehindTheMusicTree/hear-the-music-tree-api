@@ -4,7 +4,7 @@ Django/DRF API for users and their uploaded tracks. `README.md` and `CONTRIBUTIN
 
 ## Validation
 
-CI runs `pre-commit run --all-files` and Docker-backed pytest on `hear/test/` (see `.github/workflows/test.yml`). Use the documented setup and avoid launching or changing databases unless requested.
+CI runs `pre-commit run --all-files` and Docker-backed pytest on `hear/test/` (see `.github/workflows/test.yml`). Use the documented setup and avoid launching or changing databases unless requested. Tests needing Docker Compose: do not start the stack locally; push and follow CI (`gh pr checks --watch`).
 
 ## Task-specific guidance
 
