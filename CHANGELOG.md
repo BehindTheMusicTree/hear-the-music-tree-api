@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `AGENTS.md`: tests needing Docker Compose run in CI only; do not start the stack locally.
+
 ## [8.1.5] - 2026-12-03
 
 ### CI
