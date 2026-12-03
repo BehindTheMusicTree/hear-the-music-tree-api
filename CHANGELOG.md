@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [8.1.5] - 2026-12-03
+
+### CI
+
+- Collect the tests under `hear/test/tests/unit/utils/`, which pytest was silently ignoring, and cover the Spotify client and managers, file path resolution, audio fingerprinter responses, track file downloads and environment helpers, to raise branch coverage to the organization standard (70 %).
+
 ## [8.1.4] - 2026-11-28
 
 ### Changed
