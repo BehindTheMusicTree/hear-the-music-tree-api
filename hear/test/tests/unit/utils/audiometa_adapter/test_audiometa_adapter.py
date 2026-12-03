@@ -10,11 +10,12 @@ from hear.utils.audio_file_metadata import (
     get_duration_in_sec,
     get_specific_metadata,
     is_flac_md5_valid,
-    update_file_metadata_app,
+    update_file_metadata,
 )
 from hear.utils.audio_file_metadata.audiometa_adapter import (
     _APP_TO_UNIFIED_KEY_MAP,
     AudiometaFileCorruptedError,  # type: ignore[attr-defined]
+    FlacMd5State,  # type: ignore[attr-defined]
     UnifiedMetadataKey,  # type: ignore[attr-defined]
     delete_potential_id3_metadata_with_header,
 )
@@ -118,7 +119,7 @@ class TestUpdateFileMetadata:
             AppMetadataKey.RATING: 85,
         }
 
-        update_file_metadata_app("/path/to/file.mp3", app_metadata, normalized_rating_max_value=100)
+        update_file_metadata("/path/to/file.mp3", app_metadata, normalized_rating_max_value=100)
 
         mock_update.assert_called_once()
         call_args = mock_update.call_args
@@ -172,7 +173,7 @@ class TestIsFlacMd5Valid:
     @patch(ADAPTER_MODULE + "._get_file_path_util")
     def test_valid_md5_then_returns_true(self, mock_get_path, mock_is_valid):
         mock_get_path.return_value = "/path/to/file.flac"
-        mock_is_valid.return_value = True
+        mock_is_valid.return_value = FlacMd5State.VALID
 
         result = is_flac_md5_valid("/path/to/file.flac")
 

@@ -51,6 +51,7 @@ class TestGetFilePath:
         field_file.file = Mock()
         field_file.file.name = "/path/to/file.mp3"
         field_file.name = "file.mp3"
+        field_file.path = "/path/to/file.mp3"
 
         assert get_file_path(field_file) == "/path/to/file.mp3"
 
@@ -58,6 +59,7 @@ class TestGetFilePath:
         field_file = Mock(spec=FieldFile)
         field_file.file = None
         field_file.name = "/path/to/file.mp3"
+        field_file.path = "/path/to/file.mp3"
 
         assert get_file_path(field_file) == "/path/to/file.mp3"
 
@@ -76,13 +78,15 @@ class TestGetFilePath:
 
         assert get_file_path(django_file) == "/path/to/file.mp3"
 
-    def test_django_base_file_with_file_then_returns_file_name(self):
+    def test_django_base_file_with_file_then_returns_file_name(self, tmp_path):
+        existing_file = tmp_path / "file.mp3"
+        existing_file.write_bytes(b"test content")
         django_file = Mock(spec=DjangoBaseFile)
         django_file.file = Mock()
-        django_file.file.name = "/path/to/file.mp3"
+        django_file.file.name = str(existing_file)
         django_file.name = "file.mp3"
 
-        assert get_file_path(django_file) == "/path/to/file.mp3"
+        assert get_file_path(django_file) == str(existing_file)
 
 
 class TestGetFileNameSystem:
