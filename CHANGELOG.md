@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Removed the `pr-description-in-separate-file` agent rule; the shared `create-pr` skill owns PR description handling.
 - `AGENTS.md`: tests needing Docker Compose run in CI only; do not start the stack locally.
+- Jobs that run on a runner declare a literal `timeout-minutes`, so a hung job is cancelled within a bound; no job or trigger changes.
 
 ## [8.1.5] - 2026-12-03
 
