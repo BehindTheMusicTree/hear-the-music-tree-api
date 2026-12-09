@@ -17,6 +17,7 @@ jobs:
   collect-and-push-static-files:
     name: Static files
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: collect_static
     env:

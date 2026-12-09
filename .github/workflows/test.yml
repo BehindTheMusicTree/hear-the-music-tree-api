@@ -41,6 +41,7 @@ jobs:
   pre-commit:
     name: Pre-commit
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     # Dummy identity + flags only. Inherits workflow paths for FILE_UPLOAD (models need LIBRARIES_DIR at import).
     # No GitHub Environment or secrets: DB and external integrations off for mypy-only Django load.
     env:
@@ -91,6 +92,7 @@ jobs:
   check-vars-and-secrets:
     name: Check vars
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     environment:
       name: ci_test
     steps:
@@ -141,6 +143,7 @@ jobs:
     needs: [check-vars-and-secrets, route]
     if: needs.route.outputs.applicable == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: read
@@ -330,6 +333,7 @@ jobs:
     needs: [route, pytest, coverage]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       # Scoped gate recognized by github-config check-required-gates.sh: route must succeed, then pytest and
       # coverage all succeed when it reports applicable=true and are all skipped when it reports false.
